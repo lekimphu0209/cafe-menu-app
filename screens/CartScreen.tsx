@@ -16,7 +16,6 @@ export default function CartScreen() {
       {items.length === 0 ? (
         // Câu 10c: giỏ hàng trống
         <View style={styles.emptyWrap}>
-          <Text style={styles.emptyIcon}>☕</Text>
           <Text style={styles.emptyText}>Giỏ hàng trống.</Text>
         </View>
       ) : (
@@ -51,10 +50,6 @@ const styles = StyleSheet.create({
   emptyWrap: {
     alignItems: 'center',
     marginTop: 80,
-  },
-  emptyIcon: {
-    fontSize: 48,
-    marginBottom: 12,
   },
   emptyText: {
     textAlign: 'center',
