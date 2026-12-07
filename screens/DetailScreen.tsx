@@ -49,7 +49,11 @@ export default function DetailScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Image source={{ uri: drink.image }} style={styles.image} />
+      <Image
+        source={{ uri: drink.image }}
+        style={styles.image}
+        resizeMode="cover"
+      />
 
       <Text style={styles.name}>{drink.name}</Text>
       <Text style={styles.category}>{drink.category}</Text>
@@ -90,7 +94,7 @@ const styles = StyleSheet.create({
   },
   image: {
     width: '100%',
-    aspectRatio: 1,
+    height: 300,
     borderRadius: 16,
     backgroundColor: '#eee',
   },
