@@ -8,7 +8,7 @@ export const DRINKS: Drink[] = [
     category: 'Cà phê',
     price: 25000,
     rating: 8.5,
-    image: 'https://picsum.photos/seed/ca-phe-den/400/400',
+    image: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600&h=600&fit=crop&auto=format',
     isAvailable: true,
   },
   {
@@ -17,7 +17,7 @@ export const DRINKS: Drink[] = [
     category: 'Cà phê',
     price: 29000,
     rating: 9.2,
-    image: 'https://picsum.photos/seed/ca-phe-sua/400/400',
+    image: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&h=600&fit=crop&auto=format',
     isAvailable: true,
   },
   {
@@ -26,7 +26,7 @@ export const DRINKS: Drink[] = [
     category: 'Cà phê',
     price: 32000,
     rating: 8.8,
-    image: 'https://picsum.photos/seed/bac-xiu/400/400',
+    image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&h=600&fit=crop&auto=format',
     isAvailable: true,
   },
   {
@@ -35,7 +35,7 @@ export const DRINKS: Drink[] = [
     category: 'Trà',
     price: 35000,
     rating: 9.0,
-    image: 'https://picsum.photos/seed/tra-dao/400/400',
+    image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&h=600&fit=crop&auto=format',
     isAvailable: true,
   },
   {
@@ -44,7 +44,7 @@ export const DRINKS: Drink[] = [
     category: 'Trà sữa',
     price: 39000,
     rating: 8.9,
-    image: 'https://picsum.photos/seed/tra-sua/400/400',
+    image: 'https://images.unsplash.com/photo-1558857563-b371033873b8?w=600&h=600&fit=crop&auto=format',
     isAvailable: true,
   },
   {
@@ -53,7 +53,7 @@ export const DRINKS: Drink[] = [
     category: 'Trà',
     price: 42000,
     rating: 8.2,
-    image: 'https://picsum.photos/seed/matcha-latte/400/400',
+    image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=600&h=600&fit=crop&auto=format',
     isAvailable: false,
   },
   {
@@ -62,7 +62,7 @@ export const DRINKS: Drink[] = [
     category: 'Nước ép',
     price: 30000,
     rating: 8.0,
-    image: 'https://picsum.photos/seed/nuoc-cam/400/400',
+    image: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600&h=600&fit=crop&auto=format',
     isAvailable: true,
   },
   {
@@ -71,7 +71,7 @@ export const DRINKS: Drink[] = [
     category: 'Sinh tố',
     price: 38000,
     rating: 8.7,
-    image: 'https://picsum.photos/seed/sinh-to-bo/400/400',
+    image: 'https://images.unsplash.com/photo-1541658016709-82535e94bc69?w=600&h=600&fit=crop&auto=format',
     isAvailable: true,
   },
   {
@@ -80,7 +80,7 @@ export const DRINKS: Drink[] = [
     category: 'Soda',
     price: 33000,
     rating: 7.9,
-    image: 'https://picsum.photos/seed/soda-chanh/400/400',
+    image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&h=600&fit=crop&auto=format',
     isAvailable: true,
   },
 ];

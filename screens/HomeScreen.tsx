@@ -75,12 +75,18 @@ export default function HomeScreen() {
       {/* Câu 1c: tiêu đề trên cùng */}
       <View style={styles.header}>
         <Text style={styles.title}>Cafe Menu</Text>
+        <Text style={styles.subtitle}>Chọn món yêu thích của bạn</Text>
       </View>
 
       <View style={styles.controls}>
         {/* Câu 5a: Switch "Dạng lưới" */}
         <View style={styles.switchRow}>
-          <Switch value={isTile} onValueChange={setIsTile} />
+          <Switch
+            value={isTile}
+            onValueChange={setIsTile}
+            trackColor={{ false: '#d8cfc4', true: '#c67c4e' }}
+            thumbColor="#fff"
+          />
           <Text style={styles.switchLabel}>Dạng lưới</Text>
         </View>
 
@@ -114,12 +120,14 @@ export default function HomeScreen() {
 
       {/* Câu 3c: dòng "Đã chọn: ..." vẫn hiển thị khi quay lại Home */}
       {selectedName !== '' && (
-        <Text style={styles.selectedText}>Đã chọn: {selectedName}</Text>
+        <View style={styles.selectedBanner}>
+          <Text style={styles.selectedText}>Đã chọn: {selectedName}</Text>
+        </View>
       )}
 
       {/* Câu 2c: ActivityIndicator khi đang tải */}
       {loading ? (
-        <ActivityIndicator size="large" color="#8b5e34" style={styles.loading} />
+        <ActivityIndicator size="large" color="#c67c4e" style={styles.loading} />
       ) : (
         <FlatList
           key={String(numColumns)} // Câu 5c: key đổi theo số cột
@@ -151,16 +159,28 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#f6f1ea',
+    backgroundColor: '#f7f2ec',
   },
   header: {
-    paddingVertical: 12,
+    backgroundColor: '#3e2723',
+    paddingVertical: 22,
+    paddingHorizontal: 16,
     alignItems: 'center',
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+    marginBottom: 14,
   },
   title: {
-    fontSize: 24,
+    fontSize: 27,
     fontWeight: '800',
-    color: '#5c3d21',
+    color: '#fff7f0',
+    letterSpacing: 1.2,
+  },
+  subtitle: {
+    fontSize: 13,
+    color: '#d8bfa5',
+    marginTop: 4,
+    letterSpacing: 0.4,
   },
   controls: {
     flexDirection: 'row',
@@ -176,16 +196,23 @@ const styles = StyleSheet.create({
   },
   switchLabel: {
     fontSize: 14,
-    color: '#333',
+    fontWeight: '600',
+    color: '#4b382a',
   },
   button: {
-    backgroundColor: '#8b5e34',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    backgroundColor: '#c67c4e',
+    borderRadius: 999,
+    paddingHorizontal: 16,
+    paddingVertical: 9,
+    shadowColor: '#c67c4e',
+    shadowOpacity: 0.3,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 2,
   },
   cartButton: {
-    backgroundColor: '#2f6f4f',
+    backgroundColor: '#3e2723',
+    shadowColor: '#3e2723',
   },
   buttonText: {
     color: '#fff',
@@ -196,31 +223,40 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
-    marginTop: 8,
+    marginTop: 10,
     gap: 8,
   },
   searchInput: {
     flex: 1,
     backgroundColor: '#fff',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    borderRadius: 999,
+    paddingHorizontal: 18,
+    paddingVertical: 10,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: '#e5d9cc',
+    fontSize: 14,
+    color: '#2d1f16',
+  },
+  selectedBanner: {
+    alignSelf: 'flex-start',
+    marginHorizontal: 12,
+    marginTop: 10,
+    backgroundColor: '#e8f5ec',
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
   },
   selectedText: {
-    marginHorizontal: 12,
-    marginTop: 8,
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#2f6f4f',
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#2e7d4f',
   },
   loading: {
     marginTop: 32,
   },
   listContent: {
     paddingHorizontal: 12,
-    paddingTop: 8,
+    paddingTop: 10,
     paddingBottom: 24,
   },
   // Câu 5d: tạo khoảng cách giữa 2 cột
@@ -231,6 +267,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 32,
     fontSize: 15,
-    color: '#888',
+    color: '#9c8b7a',
   },
 });

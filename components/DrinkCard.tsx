@@ -54,13 +54,27 @@ function DrinkCard({ drink, layout = 'row', onSelect }: DrinkCardProps) {
           {drink.name}
         </Text>
         {!isTile && <Text style={styles.category}>{drink.category}</Text>}
-        <Text style={styles.price}>{formatPrice(drink.price)}</Text>
-        {!isTile && (
-          <Text style={styles.rating}>⭐ {drink.rating.toFixed(1)}</Text>
-        )}
-        <Text style={styles.status}>
-          {drink.isAvailable ? '✅ Còn hàng' : '❌ Hết hàng'}
-        </Text>
+        <View style={styles.priceRow}>
+          <Text style={styles.price}>{formatPrice(drink.price)}</Text>
+          {!isTile && (
+            <Text style={styles.rating}>⭐ {drink.rating.toFixed(1)}</Text>
+          )}
+        </View>
+        <View
+          style={[
+            styles.statusPill,
+            drink.isAvailable ? styles.statusPillIn : styles.statusPillOut,
+          ]}
+        >
+          <Text
+            style={[
+              styles.statusText,
+              drink.isAvailable ? styles.statusTextIn : styles.statusTextOut,
+            ]}
+          >
+            {drink.isAvailable ? '✅ Còn hàng' : '❌ Hết hàng'}
+          </Text>
+        </View>
       </View>
     </TouchableOpacity>
   );
@@ -74,14 +88,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 10,
-    marginBottom: 10,
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2,
+    borderRadius: 18,
+    padding: 12,
+    marginBottom: 12,
+    shadowColor: '#4b382a',
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 3,
   },
   // Câu 4b: layout tile - bố cục dọc, thẻ rộng 48% (2 cột đều nhau, item lẻ không bị kéo giãn)
   cardTile: {
@@ -98,61 +112,89 @@ const styles = StyleSheet.create({
   imageRow: {
     width: 72,
     height: 72,
-    borderRadius: 8,
-    backgroundColor: '#eee',
+    borderRadius: 14,
+    backgroundColor: '#f0e8dd',
   },
   // Câu 4b: layout tile - ảnh chiếm hết bề ngang thẻ, aspectRatio 1
   imageTile: {
     width: '100%',
     aspectRatio: 1,
-    backgroundColor: '#eee',
+    backgroundColor: '#f0e8dd',
   },
   // Nhãn ⭐ đè lên góc ảnh
   ratingBadge: {
     position: 'absolute',
-    top: 8,
-    left: 8,
-    backgroundColor: 'rgba(0,0,0,0.65)',
-    borderRadius: 8,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
+    top: 10,
+    left: 10,
+    backgroundColor: 'rgba(43, 30, 20, 0.72)',
+    borderRadius: 999,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
   },
   ratingBadgeText: {
-    color: '#fff',
+    color: '#ffd98e',
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: '700',
   },
   info: {
     flex: 1,
-    marginLeft: 10,
+    marginLeft: 12,
   },
   infoTile: {
     marginLeft: 0,
-    padding: 10,
+    padding: 12,
   },
   name: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#333',
+    color: '#2d1f16',
+    letterSpacing: 0.2,
   },
   category: {
-    fontSize: 13,
-    color: '#888',
-    marginTop: 2,
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#c67c4e',
+    marginTop: 3,
+    textTransform: 'uppercase',
+    letterSpacing: 0.8,
+  },
+  priceRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginTop: 5,
   },
   price: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#8b5e34',
-    marginTop: 4,
+    fontSize: 16,
+    fontWeight: '800',
+    color: '#c67c4e',
   },
   rating: {
     fontSize: 13,
-    color: '#555',
-    marginTop: 2,
+    fontWeight: '600',
+    color: '#8a7a6d',
   },
-  status: {
-    fontSize: 13,
-    marginTop: 2,
+  statusPill: {
+    alignSelf: 'flex-start',
+    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    marginTop: 7,
+  },
+  statusPillIn: {
+    backgroundColor: '#e8f5ec',
+  },
+  statusPillOut: {
+    backgroundColor: '#fbeaea',
+  },
+  statusText: {
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  statusTextIn: {
+    color: '#2e7d4f',
+  },
+  statusTextOut: {
+    color: '#c04545',
   },
 });

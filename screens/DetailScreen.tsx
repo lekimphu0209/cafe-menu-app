@@ -55,26 +55,45 @@ export default function DetailScreen() {
         resizeMode="cover"
       />
 
-      <Text style={styles.name}>{drink.name}</Text>
-      <Text style={styles.category}>{drink.category}</Text>
+      <View style={styles.sheet}>
+        <Text style={styles.name}>{drink.name}</Text>
 
-      <View style={styles.row}>
-        <Text style={styles.price}>{formatPrice(drink.price)}</Text>
-        <Text style={styles.rating}>⭐ {drink.rating.toFixed(1)}</Text>
+        <View style={styles.categoryChip}>
+          <Text style={styles.category}>{drink.category}</Text>
+        </View>
+
+        <View style={styles.row}>
+          <Text style={styles.price}>{formatPrice(drink.price)}</Text>
+          <View style={styles.ratingPill}>
+            <Text style={styles.rating}>⭐ {drink.rating.toFixed(1)}</Text>
+          </View>
+        </View>
+
+        <View
+          style={[
+            styles.statusPill,
+            drink.isAvailable ? styles.statusPillIn : styles.statusPillOut,
+          ]}
+        >
+          <Text
+            style={[
+              styles.statusText,
+              drink.isAvailable ? styles.statusTextIn : styles.statusTextOut,
+            ]}
+          >
+            {drink.isAvailable ? '✅ Còn hàng' : '❌ Hết hàng'}
+          </Text>
+        </View>
+
+        <TouchableOpacity
+          style={[styles.button, inCart && styles.buttonRemove]}
+          onPress={handleCartPress}
+        >
+          <Text style={styles.buttonText}>
+            {inCart ? 'Xóa khỏi giỏ' : 'Thêm vào giỏ'}
+          </Text>
+        </TouchableOpacity>
       </View>
-
-      <Text style={styles.status}>
-        {drink.isAvailable ? '✅ Còn hàng' : '❌ Hết hàng'}
-      </Text>
-
-      <TouchableOpacity
-        style={[styles.button, inCart && styles.buttonRemove]}
-        onPress={handleCartPress}
-      >
-        <Text style={styles.buttonText}>
-          {inCart ? 'Xóa khỏi giỏ' : 'Thêm vào giỏ'}
-        </Text>
-      </TouchableOpacity>
     </ScrollView>
   );
 }
@@ -82,10 +101,11 @@ export default function DetailScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f6f1ea',
+    backgroundColor: '#f7f2ec',
   },
   content: {
     padding: 16,
+    paddingBottom: 32,
   },
   center: {
     flex: 1,
@@ -95,52 +115,107 @@ const styles = StyleSheet.create({
   image: {
     width: '100%',
     height: 300,
-    borderRadius: 16,
-    backgroundColor: '#eee',
+    borderRadius: 24,
+    backgroundColor: '#f0e8dd',
+  },
+  sheet: {
+    backgroundColor: '#fff',
+    borderRadius: 24,
+    padding: 20,
+    marginTop: -28,
+    marginHorizontal: 8,
+    shadowColor: '#4b382a',
+    shadowOpacity: 0.12,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 4,
   },
   name: {
-    fontSize: 24,
+    fontSize: 25,
     fontWeight: '800',
-    color: '#333',
-    marginTop: 16,
+    color: '#2d1f16',
+    letterSpacing: 0.3,
+  },
+  categoryChip: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#f5e6d8',
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    marginTop: 10,
   },
   category: {
-    fontSize: 15,
-    color: '#888',
-    marginTop: 4,
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#c67c4e',
+    textTransform: 'uppercase',
+    letterSpacing: 0.8,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 12,
+    marginTop: 16,
   },
   price: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#8b5e34',
+    fontSize: 25,
+    fontWeight: '800',
+    color: '#c67c4e',
+  },
+  ratingPill: {
+    backgroundColor: '#fff4e0',
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
   },
   rating: {
-    fontSize: 16,
-    color: '#555',
-  },
-  status: {
     fontSize: 15,
-    marginTop: 8,
+    fontWeight: '700',
+    color: '#8a6d3b',
+  },
+  statusPill: {
+    alignSelf: 'flex-start',
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    marginTop: 14,
+  },
+  statusPillIn: {
+    backgroundColor: '#e8f5ec',
+  },
+  statusPillOut: {
+    backgroundColor: '#fbeaea',
+  },
+  statusText: {
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  statusTextIn: {
+    color: '#2e7d4f',
+  },
+  statusTextOut: {
+    color: '#c04545',
   },
   button: {
-    backgroundColor: '#2f6f4f',
-    borderRadius: 10,
-    paddingVertical: 14,
+    backgroundColor: '#c67c4e',
+    borderRadius: 999,
+    paddingVertical: 15,
     alignItems: 'center',
-    marginTop: 20,
+    marginTop: 22,
+    shadowColor: '#c67c4e',
+    shadowOpacity: 0.35,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 3,
   },
   buttonRemove: {
-    backgroundColor: '#b23b3b',
+    backgroundColor: '#c04545',
+    shadowColor: '#c04545',
   },
   buttonText: {
     color: '#fff',
     fontWeight: '700',
     fontSize: 16,
+    letterSpacing: 0.3,
   },
 });

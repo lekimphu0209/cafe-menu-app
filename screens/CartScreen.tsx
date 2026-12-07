@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, FlatList, StyleSheet } from 'react-native';
+import { View, Text, FlatList, Image, StyleSheet } from 'react-native';
 import { useSelector } from 'react-redux';
 
 import { formatPrice } from '../data/drinks';
@@ -15,7 +15,10 @@ export default function CartScreen() {
     <View style={styles.container}>
       {items.length === 0 ? (
         // Câu 10c: giỏ hàng trống
-        <Text style={styles.emptyText}>Giỏ hàng trống.</Text>
+        <View style={styles.emptyWrap}>
+          <Text style={styles.emptyIcon}>☕</Text>
+          <Text style={styles.emptyText}>Giỏ hàng trống.</Text>
+        </View>
       ) : (
         <>
           <FlatList
@@ -23,6 +26,7 @@ export default function CartScreen() {
             keyExtractor={(item) => item.id}
             renderItem={({ item }) => (
               <View style={styles.itemRow}>
+                <Image source={{ uri: item.image }} style={styles.itemImage} />
                 <Text style={styles.itemName}>{item.name}</Text>
                 <Text style={styles.itemPrice}>{formatPrice(item.price)}</Text>
               </View>
@@ -31,7 +35,7 @@ export default function CartScreen() {
           />
           {/* Câu 10d: tổng tiền dạng "Tổng: 87.000đ" */}
           <View style={styles.totalRow}>
-            <Text style={styles.totalText}>Tổng: {formatPrice(total)}</Text>
+            <Text style={styles.totalLabel}>Tổng: {formatPrice(total)}</Text>
           </View>
         </>
       )}
@@ -42,13 +46,21 @@ export default function CartScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f6f1ea',
+    backgroundColor: '#f7f2ec',
+  },
+  emptyWrap: {
+    alignItems: 'center',
+    marginTop: 80,
+  },
+  emptyIcon: {
+    fontSize: 48,
+    marginBottom: 12,
   },
   emptyText: {
     textAlign: 'center',
-    marginTop: 48,
     fontSize: 16,
-    color: '#888',
+    fontWeight: '600',
+    color: '#9c8b7a',
   },
   listContent: {
     padding: 16,
@@ -58,32 +70,45 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: '#fff',
-    borderRadius: 10,
-    padding: 14,
-    marginBottom: 10,
+    borderRadius: 16,
+    padding: 12,
+    marginBottom: 12,
+    shadowColor: '#4b382a',
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 2,
+  },
+  itemImage: {
+    width: 48,
+    height: 48,
+    borderRadius: 12,
+    backgroundColor: '#f0e8dd',
+    marginRight: 12,
   },
   itemName: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: '700',
+    color: '#2d1f16',
     flex: 1,
     marginRight: 8,
   },
   itemPrice: {
     fontSize: 15,
-    fontWeight: '700',
-    color: '#8b5e34',
+    fontWeight: '800',
+    color: '#c67c4e',
   },
   totalRow: {
-    padding: 16,
-    borderTopWidth: 1,
-    borderTopColor: '#ddd',
-    backgroundColor: '#fff',
+    padding: 18,
+    backgroundColor: '#3e2723',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
   },
-  totalText: {
+  totalLabel: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#5c3d21',
+    color: '#fff7f0',
     textAlign: 'right',
+    letterSpacing: 0.3,
   },
 });
