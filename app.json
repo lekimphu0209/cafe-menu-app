@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "cafe-menu-app",
+    "slug": "cafe-menu-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#f6f1ea",
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
